@@ -35,7 +35,7 @@ public class RedClose extends robotOpMode {
     public void start(){
         schedule (
                 sequential(
-                        robotOpMode.shoot(),
+                        //robotOpMode.shoot(),
                         robot.drivetrain.followPath(paths.toPark())
                 )
         );
