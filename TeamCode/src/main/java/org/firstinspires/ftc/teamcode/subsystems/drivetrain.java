@@ -59,10 +59,11 @@ public class drivetrain {
         return infinite(()->{
                 follower.update();
                 //replace below with odom
-                telemetry.addData("FL Motor Speed: ", fL.getVelocity());
-                telemetry.addData("FR Motor Speed: ", fR.getVelocity());
-                telemetry.addData("BL Motor Speed: ", bL.getVelocity());
-                telemetry.addData("BR Motor Speed: ", bR.getVelocity());
+//                telemetry.addData("FL Motor Speed: ", fL.getVelocity());
+//                telemetry.addData("FR Motor Speed: ", fR.getVelocity());
+//                telemetry.addData("BL Motor Speed: ", bL.getVelocity());
+//                telemetry.addData("BR Motor Speed: ", bR.getVelocity());
+                    telemetry.addData("Pose", follower.pose());
 //                telemetry.addData("Total Drivetrain Power Consumption: ",
 //                        fL.getCurrent(CurrentUnit.AMPS)+fR.getCurrent(CurrentUnit.AMPS)+
 //                                bL.getCurrent(CurrentUnit.AMPS)+bR.getCurrent(CurrentUnit.AMPS));

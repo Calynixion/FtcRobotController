@@ -31,23 +31,23 @@ public class Outtake {
 
     //speed will be in ticks/sec
     //max is 2800 ticks/sec
-    private double targetSpeed = 2800*0.8;
-    private double bigBallSpeed = 2800*0.8;
+    private double targetSpeed = 1400;
+    private final double bigBallSpeed = 1150;
 
-    private double smallBallSpeed = 2800*0.5;
+    private final double smallBallSpeed = 1030;
 
 //    public static double kP = 0.01;
 //    public static double kI = 0.01;
 //    public static double kD = 0.02;
-    public static double kP = 0.01;
-    public static double kI = 0.01;
-    public static double kD = 0.02;
+    public static double kP = 0.02;
+    public static double kI = 0.0;
+    public static double kD = 0.0;
 
     private Controller flywheelController = Controller.pid(kP,kI,kD);
 
 
-    //accepted error in percent
-    private double tolerance = 150;
+    //accepted error as a constant
+    private double tolerance = 25;
     private boolean on = false;
 
     public Outtake(robot robot){
@@ -116,14 +116,14 @@ public class Outtake {
                     setTargetSpeed(smallBallSpeed);
                     break;
                 case NULL:
-                    setTargetSpeed(1800);
+                    setTargetSpeed(1400);
                     break;
             }
 
 
             if (on) {
                 //replace with pid
-                flywheelController = Controller.pid(kP,kI,kD);
+                //flywheelController = Controller.pid(kP,kI,kD);
                 if (!(manualPower)){
                     outtakeM.setPower(flywheelController.calculate(targetSpeed,targetSpeed-getVelocity()));
                 } else {

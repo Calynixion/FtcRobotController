@@ -22,25 +22,24 @@ public class RedCloseFull extends robotOpMode {
 
 
     @Override
-    public void init(){
+    public void init() {
         super.init();
         paths = new AutoPaths();
-        robot.drivetrain.setPose(poseFactory.of(61, 8, 90));
+        robot.drivetrain.setPose(poseFactory.of(61.2308, 8, 90));
 
         //init paths object
     }
 
 
     @Override
-    public void start(){
-        schedule (
+    public void start() {
+        schedule(
                 sequential(
                         //robotOpMode.shoot(),
                         robot.drivetrain.followPath(paths.swingOut()),
-                        robot.drivetrain.followPath(paths.pickup()),
                         robot.drivetrain.followPath(paths.toCross()),
                         robot.drivetrain.followPath(paths.crossing()),
-                       // robotOpMode.shoot(),
+                        // robotOpMode.shoot(),
                         robot.drivetrain.followPath(paths.toPark())
                 )
         );
@@ -52,24 +51,17 @@ public class RedCloseFull extends robotOpMode {
         private final PoseFactory poseFactory = PoseFactory.degrees();
 
         private final Pose start = poseFactory.of(61.2308, 8, 90);
-        private final Pose swingOut = poseFactory.of(47, 13.9241, 90);
-        private final Pose pickup = poseFactory.of(10.0644, 8.3002, 180);
+        private final Pose swingOut = poseFactory.of(21.6085, 22.9266, 90);
         private final Pose toCross = poseFactory.of(58.089, 38.3305, 270);
-        private final Pose toCrossControl1 = poseFactory.of(52.9063, 25.2515, 0);
-        private final Pose crossing = poseFactory.of(58.6637, 130.8244, 270);
+        private final Pose crossing = poseFactory.of(57.0479, 124.3611, 270);
         private final Pose toPark = poseFactory.of(10.795, 117.7623, 270);
-        private final Pose toParkControl1 = poseFactory.of(62.8236, 112.1278, 0);
 
         public Path swingOut() {
             return Paths.line(start, swingOut).constant(swingOut);
         }
 
-        public Path pickup() {
-            return Paths.line(swingOut, pickup).constant(pickup);
-        }
-
         public Path toCross() {
-            return Paths.curve(pickup, toCrossControl1, toCross).constant(toCross);
+            return Paths.line(swingOut, toCross).constant(toCross);
         }
 
         public Path crossing() {
@@ -77,7 +69,7 @@ public class RedCloseFull extends robotOpMode {
         }
 
         public Path toPark() {
-            return Paths.curve(crossing, toParkControl1, toPark).constant(toPark);
+            return Paths.line(crossing, toPark).constant(toPark);
         }
     }
 }
