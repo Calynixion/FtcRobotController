@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.subsystems;
 import static com.pedropathing.ivy.commands.Commands.infinite;
 
 import com.bylazar.configurables.annotations.Configurable;
+import com.bylazar.telemetry.PanelsTelemetry;
 import com.pedropathing.controllers.Controller;
 import com.pedropathing.controllers.PIDController;
 import com.pedropathing.ivy.Command;
@@ -31,7 +32,7 @@ public class Outtake {
 
     //speed will be in ticks/sec
     //max is 2800 ticks/sec
-    private double targetSpeed = 1400;
+    private double targetSpeed = 1030;
     private final double bigBallSpeed = 1150;
 
     private final double smallBallSpeed = 1030;
@@ -39,7 +40,7 @@ public class Outtake {
 //    public static double kP = 0.01;
 //    public static double kI = 0.01;
 //    public static double kD = 0.02;
-    public static double kP = 0.02;
+    public static double kP = 0.015;
     public static double kI = 0.0;
     public static double kD = 0.0;
 
@@ -116,7 +117,8 @@ public class Outtake {
                     setTargetSpeed(smallBallSpeed);
                     break;
                 case NULL:
-                    setTargetSpeed(1400);
+                    //
+                    // setTargetSpeed(1400);
                     break;
             }
 

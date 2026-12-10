@@ -6,7 +6,7 @@ import org.firstinspires.ftc.teamcode.robotCore.robotOpMode;
 
 @TeleOp(name="Launch Power Tuner",group="Tuners")
 public class launchPower extends robotOpMode {
-    private double power=1;
+    private double power=0.7;
 
     @Override
     public void init() {

@@ -13,7 +13,8 @@ import org.firstinspires.ftc.teamcode.subsystems.Outtake;
 import org.firstinspires.ftc.teamcode.subsystems.drivetrain;
 import org.firstinspires.ftc.teamcode.subsystems.transfer;
 
-public class robot {
+public class
+robot {
     public final HardwareMap hardwareMap;
     public final JoinedTelemetry telemetry;
     public final drivetrain drivetrain;

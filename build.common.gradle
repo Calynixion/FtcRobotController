@@ -19,7 +19,8 @@ import java.util.regex.Pattern
 
 android {
 
-    compileSdkVersion 37
+    //compileSdkVersion 37
+    compileSdk 34
 
     signingConfigs {
         release {
