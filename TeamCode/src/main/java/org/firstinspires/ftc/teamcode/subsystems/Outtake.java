@@ -44,9 +44,9 @@ public class Outtake {
     public static double kI = 0.000167;
     public static double kD = 0.0000055;
 
-    public static double fkP = 1/1040;
-    public static double fkV = 0;
-    public static double fkA = 0;
+    public static double fkP = 0.005;
+    public static double fkV = 0.00080;
+    public static double fkS = 0;
 
     private final Controller flywheelController = Controller.pid(kP,kI,kD);
 
@@ -131,8 +131,8 @@ public class Outtake {
                 //replace with pid
                 //flywheelController = Controller.pid(kP,kI,kD);
                 if (!(manualPower)){
-                    outtakeM.setPower((flywheelController.calculate(targetSpeed,targetSpeed-getVelocity()))
-                            );
+                    outtakeM.setPower((flywheelController.calculate(targetSpeed,targetSpeed-getVelocity()))+
+                            (fkP*(targetSpeed-getVelocity())+fkV*(targetSpeed))+(fkS*(Math.signum(targetSpeed))));
                 } else {
                     outtakeM.setPower(targetPower);
                 }
