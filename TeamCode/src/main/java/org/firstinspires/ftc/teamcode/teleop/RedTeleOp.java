@@ -56,6 +56,7 @@ public class RedTeleOp extends robotOpMode {
         } else {
             robot.transfer.off().schedule();
         }
+        if (gamepad2.aWasPressed()) robot.outtake.toggleMode();
 
 
 //        if (gamepad1.bWasPressed()) robot.outtake.toggle();

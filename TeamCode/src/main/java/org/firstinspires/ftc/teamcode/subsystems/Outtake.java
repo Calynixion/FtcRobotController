@@ -23,32 +23,36 @@ public class Outtake {
     private final Telemetry telemetry;
 
     private ColorSensor sensor=null;
-    private double targetPower = 0.7;
+    public static double targetPower = 0.6;
 
     public color nextBallColor = color.NULL;
 
-    public boolean manualPower = true;
+    public boolean manualPower = false;
 
 
     //speed will be in ticks/sec
     //max is 2800 ticks/sec
-    private double targetSpeed = 1030;
+    private double targetSpeed = 1040;
     private final double bigBallSpeed = 1150;
 
-    private final double smallBallSpeed = 1030;
+    private final double smallBallSpeed = 1000;
 
 //    public static double kP = 0.01;
 //    public static double kI = 0.01;
 //    public static double kD = 0.02;
-    public static double kP = 0.015;
-    public static double kI = 0.0;
-    public static double kD = 0.0;
+    public static double kP = 0.0175;
+    public static double kI = 0.000167;
+    public static double kD = 0.0000055;
 
-    private Controller flywheelController = Controller.pid(kP,kI,kD);
+    public static double fkP = 1/1040;
+    public static double fkV = 0;
+    public static double fkA = 0;
+
+    private final Controller flywheelController = Controller.pid(kP,kI,kD);
 
 
     //accepted error as a constant
-    private double tolerance = 25;
+    private final double tolerance = 25;
     private boolean on = false;
 
     public Outtake(robot robot){
@@ -84,6 +88,7 @@ public class Outtake {
         if (on) On();
         else Off();
     }
+
     public void toggleMode(){
         manualPower = !manualPower;
     }
@@ -108,31 +113,32 @@ public class Outtake {
         return infinite(()->{
 
             calculateColor(sensor.red(), sensor.green(), sensor.blue(), sensor.alpha());
-            switch (nextBallColor) {
-                case RED:
-                case BLUE:
-                    setTargetSpeed(bigBallSpeed);
-                    break;
-                case YELLOW:
-                    setTargetSpeed(smallBallSpeed);
-                    break;
-                case NULL:
-                    //
-                    // setTargetSpeed(1400);
-                    break;
-            }
+//            switch (nextBallColor) {
+//                case RED:
+//                case BLUE:
+//                    setTargetSpeed(bigBallSpeed);
+//                    break;
+//                case YELLOW:
+//                    setTargetSpeed(smallBallSpeed);
+//                    break;
+//                case NULL:
+//
+//                    break;
+//            }
 
 
             if (on) {
                 //replace with pid
                 //flywheelController = Controller.pid(kP,kI,kD);
                 if (!(manualPower)){
-                    outtakeM.setPower(flywheelController.calculate(targetSpeed,targetSpeed-getVelocity()));
+                    outtakeM.setPower((flywheelController.calculate(targetSpeed,targetSpeed-getVelocity()))
+                            );
                 } else {
                     outtakeM.setPower(targetPower);
                 }
 
             } else {
+                flywheelController.reset();
                 outtakeM.setPower(0);
             }
             telemetry.addData("Outtake State",on?"On":"Off");
